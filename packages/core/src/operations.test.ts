@@ -1,8 +1,19 @@
 import { describe, it, expect } from "vitest";
+import type { Backend } from "@snapshot-db/types";
 import { createStore } from "./store";
 import { get, set, remove } from "./operations";
 import { isPathProxy } from "./proxy";
-import { createBackend } from "@snapshot-db/memory";
+
+const createBackend = (): Backend => {
+	const store = new Map<string, Uint8Array>();
+	return {
+		put: async (hash, data) => {
+			store.set(hash, data);
+		},
+		get: async (hash) => store.get(hash) ?? null,
+		has: async (hash) => store.has(hash),
+	};
+};
 
 describe("store and operations", () => {
 	it("createStore returns a typed proxy", async () => {

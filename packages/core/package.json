@@ -55,7 +55,6 @@
     "universal-lock": "^1.0.0"
   },
   "devDependencies": {
-    "@snapshot-db/memory": "workspace:*",
     "@snapshot-db/types": "workspace:*"
   }
 }

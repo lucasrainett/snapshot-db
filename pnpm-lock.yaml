@@ -63,9 +63,6 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
     devDependencies:
-      '@snapshot-db/memory':
-        specifier: workspace:*
-        version: link:../memory
       '@snapshot-db/types':
         specifier: workspace:*
         version: link:../types

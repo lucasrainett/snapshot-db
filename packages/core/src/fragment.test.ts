@@ -1,5 +1,16 @@
 import { describe, it, expect } from "vitest";
-import { createBackend } from "@snapshot-db/memory";
+import type { Backend } from "@snapshot-db/types";
+
+const createBackend = (): Backend => {
+	const store = new Map<string, Uint8Array>();
+	return {
+		put: async (hash, data) => {
+			store.set(hash, data);
+		},
+		get: async (hash) => store.get(hash) ?? null,
+		has: async (hash) => store.has(hash),
+	};
+};
 import {
 	decompose,
 	recompose,
