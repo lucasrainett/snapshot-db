@@ -1,0 +1,51 @@
+{
+  "name": "@snapshot-db/filesystem",
+  "version": "0.0.1",
+  "description": "Filesystem backend for snapshot-db",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "browser": "dist/index.global.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucasrainett/snapshot-db",
+    "directory": "packages/filesystem"
+  },
+  "keywords": [
+    "snapshot-db",
+    "filesystem",
+    "backend"
+  ],
+  "author": {
+    "name": "Lucas Rainett",
+    "email": "lucas@rainett.dev",
+    "url": "https://github.com/lucasrainett"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@snapshot-db/types": "workspace:*"
+  }
+}
