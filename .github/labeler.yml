@@ -1,0 +1,25 @@
+core:
+  - changed-files:
+      - any-glob-to-any-file: packages/core/**
+
+types:
+  - changed-files:
+      - any-glob-to-any-file: packages/types/**
+
+memory:
+  - changed-files:
+      - any-glob-to-any-file: packages/memory/**
+
+filesystem:
+  - changed-files:
+      - any-glob-to-any-file: packages/filesystem/**
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+          - "**/*.md"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: .github/**

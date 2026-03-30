@@ -1,4 +1,9 @@
-import { JsonObject, JsonValue, JsonArray, JsonPrimitive } from "type-fest";
+import type {
+	JsonObject,
+	JsonValue,
+	JsonArray,
+	JsonPrimitive,
+} from "type-fest";
 
 export function isJsonObject(value: JsonValue): value is JsonObject {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -27,7 +32,6 @@ export function mapObject<const T extends Record<PropertyKey, unknown>, U>(
 
 	for (const key in obj) {
 		if (Object.prototype.hasOwnProperty.call(obj, key)) {
-			// Cast key to keyof T so TypeScript knows it’s a valid key
 			const k = key as keyof T;
 			result[k] = mapper(obj[k], k, i);
 			i++;

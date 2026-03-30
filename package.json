@@ -1,56 +1,37 @@
 {
-  "name": "snapshot-db",
-  "version": "0.0.1",
-  "description": "SnapshotDB",
-  "main": "dist/index.umd.js",
-  "types": "dist/index.d.ts",
-  "type": "commonjs",
-  "files": [
-    "/dist"
-  ],
+  "private": true,
   "scripts": {
-    "build": "webpack",
-    "clean": "rm -rf dist",
+    "build": "pnpm -r build",
+    "clean": "pnpm -r clean",
     "format": "prettier --write --ignore-unknown .",
-    "test": "jest --coverage",
-    "prepare": "husky",
-    "start": "tsx src"
+    "lint": "eslint packages/*/src",
+    "test": "vitest run --coverage",
+    "prepare": "husky"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/lucasrainett/snapshot-db"
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yaml,yml,md}": [
+      "prettier --write"
+    ]
   },
-  "keywords": [
-    "SnapshotDB",
-    "Snapshot",
-    "Database",
-    "nosql"
-  ],
-  "author": {
-    "name": "Lucas Rainett",
-    "email": "lucas@rainett.dev",
-    "url": "https://github.com/lucasrainett"
-  },
-  "license": "MIT",
   "packageManager": "pnpm@10.11.1",
   "devDependencies": {
-    "@types/jest": "^29.5.14",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.5.2",
     "@types/object-hash": "^3.0.6",
+    "@vitest/coverage-v8": "^4.1.1",
+    "eslint": "^10.1.0",
     "husky": "^9.1.7",
-    "jest": "^29.7.0",
+    "jiti": "^2.6.1",
     "lint-staged": "^16.1.0",
-    "prettier": "^3.5.3",
-    "ts-jest": "^29.3.4",
-    "ts-loader": "^9.5.2",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.20.6",
-    "type-fest": "^5.0.1",
-    "typescript": "^5.8.3",
-    "webpack": "^5.99.9",
-    "webpack-cli": "^6.0.1"
-  },
-  "dependencies": {
-    "object-hash": "^3.0.0"
+    "prettier": "^3.8.1",
+    "tsup": "^8.5.1",
+    "type-fest": "^5.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.2",
+    "vitest": "^4.1.1"
   }
 }
